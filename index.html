@@ -1,1 +1,982 @@
-
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MatchMinds - Gizlilik Politikası</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 40px;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #673AB7, #2196F3, #4CAF50);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .logo-icon {
+            font-size: 48px;
+            background: linear-gradient(135deg, #673AB7, #2196F3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        h1 {
+            color: #673AB7;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        
+        .meta-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #673AB7;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .meta-icon {
+            color: #673AB7;
+            font-size: 1.2rem;
+        }
+        
+        .last-update {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            border: 1px solid #bbdefb;
+        }
+        
+        .last-update strong {
+            color: #1976d2;
+        }
+        
+        .toc {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8eaf6 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .toc h2 {
+            color: #5c6bc0;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .toc ol {
+            list-style-type: decimal;
+            padding-left: 25px;
+            columns: 2;
+            column-gap: 40px;
+        }
+        
+        .toc li {
+            margin-bottom: 10px;
+            break-inside: avoid;
+        }
+        
+        .toc a {
+            color: #5c6bc0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .toc a:hover {
+            color: #3949ab;
+            text-decoration: underline;
+        }
+        
+        section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        section:last-of-type {
+            border-bottom: none;
+        }
+        
+        h2 {
+            color: #5c6bc0;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2 i {
+            font-size: 1.5rem;
+        }
+        
+        h3 {
+            color: #424242;
+            font-size: 1.3rem;
+            margin: 25px 0 15px;
+            padding-left: 10px;
+            border-left: 4px solid #2196F3;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 4px solid #4CAF50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-left: 4px solid #ff9800;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #673AB7, #5c6bc0);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        tr:hover {
+            background: #f0f0f0;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .badge-green {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+        }
+        
+        .badge-red {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+        }
+        
+        .badge-blue {
+            background: #e3f2fd;
+            color: #1565c0;
+            border: 1px solid #90caf9;
+        }
+        
+        .compliance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .compliance-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border: 1px solid #e0e0e0;
+            transition: transform 0.3s;
+        }
+        
+        .compliance-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .compliance-card h4 {
+            color: #673AB7;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .contact-card {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8eaf6 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #d1c4e9;
+        }
+        
+        .contact-card h4 {
+            color: #5c6bc0;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid #eee;
+            color: #666;
+        }
+        
+        .acceptance {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+            border: 2px solid #4CAF50;
+        }
+        
+        .acceptance h3 {
+            color: #2e7d32;
+            border: none;
+            padding: 0;
+            text-align: center;
+            justify-content: center;
+        }
+        
+        .button {
+            display: inline-block;
+            background: linear-gradient(135deg, #673AB7, #2196F3);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(103, 58, 183, 0.3);
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #673AB7;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(103, 58, 183, 0.4);
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .toc ol {
+                columns: 1;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">🧠</div>
+                <h1>MatchMinds Gizlilik Politikası</h1>
+            </div>
+            <p class="subtitle">Zihinleri Eşleştir, Verileri Koru</p>
+            
+            <div class="meta-info">
+                <div class="meta-item">
+                    <i class="fas fa-calendar-alt meta-icon"></i>
+                    <div>
+                        <strong>Son Güncelleme:</strong><br>
+                        12 Aralık 2025
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-mobile-alt meta-icon"></i>
+                    <div>
+                        <strong>Uygulama:</strong><br>
+                        MatchMinds
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-user meta-icon"></i>
+                    <div>
+                        <strong>Geliştirici:</strong><br>
+                        Kemal Tekbaş
+                    </div>
+                </div>
+                <div class="meta-item">
+                    <i class="fas fa-envelope meta-icon"></i>
+                    <div>
+                        <strong>E-posta:</strong><br>
+                        techbashtech@gmail.com
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="last-update">
+            <i class="fas fa-info-circle"></i>
+            <p><strong>Bu gizlilik politikası en son 12 Aralık 2025 tarihinde güncellenmiştir.</strong> Değişiklikler yürürlük tarihinden itibaren geçerli olacaktır.</p>
+        </div>
+        
+        <div class="toc">
+            <h2><i class="fas fa-list"></i> İçindekiler</h2>
+            <ol>
+                <li><a href="#introduction">Giriş</a></li>
+                <li><a href="#data-collected">Toplanan Bilgiler</a></li>
+                <li><a href="#data-usage">Verilerin Kullanım Amaçları</a></li>
+                <li><a href="#third-parties">Üçüncü Taraflar ve Veri Paylaşımı</a></li>
+                <li><a href="#data-storage">Veri Depolama ve Silme</a></li>
+                <li><a href="#data-security">Veri Güvenliği</a></li>
+                <li><a href="#international">Uluslararası Veri Transferi</a></li>
+                <li><a href="#children">Çocuk Gizliliği</a></li>
+                <li><a href="#permissions">Uygulama İzinleri</a></li>
+                <li><a href="#policy-changes">Politika Değişiklikleri</a></li>
+                <li><a href="#legal-rights">Yasal Haklarınız</a></li>
+                <li><a href="#compliance">Yasal Uyum</a></li>
+                <li><a href="#contact">İletişim ve Şikayetler</a></li>
+                <li><a href="#acceptance">Onay ve Kabul</a></li>
+            </ol>
+        </div>
+        
+        <section id="introduction">
+            <h2><i class="fas fa-door-open"></i> 1. Giriş</h2>
+            <p>MatchMinds ("Biz", "Bize" veya "Uygulamamız"), kullanıcılarımızın gizliliğine büyük önem verir. Bu Gizlilik Politikası, MatchMinds mobil uygulamasını ("Uygulama") kullanırken hangi bilgileri topladığımızı, nasıl kullandığımızı, koruduğumuzu ve paylaştığımızı açıklar.</p>
+            
+            <div class="warning-box">
+                <p><i class="fas fa-exclamation-triangle"></i> <strong>ÖNEMLİ:</strong> MatchMinds <strong>13 yaş ve üzeri</strong> kullanıcılar için tasarlanmıştır. 13 yaşın altındaki çocukların uygulamayı kullanmasına izin verilmez.</p>
+            </div>
+        </section>
+        
+        <section id="data-collected">
+            <h2><i class="fas fa-database"></i> 2. Toplanan Bilgiler</h2>
+            
+            <h3>A) Kullanıcı Tarafından Sağlanan Bilgiler:</h3>
+            <ul>
+                <li><strong>Oyun İsmi:</strong> Oyun odasında kullanmak için seçtiğiniz takma ad</li>
+                <li><strong>Oda Bilgileri:</strong> Oluşturduğunuz oda adı ve isteğe bağlı oda şifresi</li>
+                <li><strong>Oyun Yanıtları:</strong> Sorulara verdiğiniz cevaplar</li>
+                <li><strong>Tahminler:</strong> Diğer oyuncuların cevaplarına yönelik tahminleriniz</li>
+            </ul>
+            
+            <h3>B) Otomatik Olarak Toplanan Bilgiler:</h3>
+            <ul>
+                <li><strong>Cihaz Bilgileri:</strong> Cihaz türü, işletim sistemi versiyonu</li>
+                <li><strong>Kullanım Verileri:</strong> Oyun süreleri, oynanan tur sayısı, hata raporları</li>
+                <li><strong>Teknik Bilgiler:</strong> IP adresi (anonimleştirilmiş), uygulama performans verileri</li>
+            </ul>
+            
+            <div class="highlight-box">
+                <h3><i class="fas fa-ban"></i> C) TOPLANMAYAN BİLGİLER:</h3>
+                <p><span class="badge badge-red">ASLA TOPLAMIYORUZ</span> Gerçek adınız, e-posta adresiniz, telefon numaranız</p>
+                <p><span class="badge badge-red">ASLA TOPLAMIYORUZ</span> Konum bilgileriniz, kişisel kimlik bilgileriniz</p>
+                <p><span class="badge badge-red">ASLA TOPLAMIYORUZ</span> Kişiler listeniz, fotoğraflarınız, dosyalarınız</p>
+            </div>
+        </section>
+        
+        <section id="data-usage">
+            <h2><i class="fas fa-cogs"></i> 3. Verilerin Kullanım Amaçları</h2>
+            <p>Topladığımız verileri şu amaçlarla kullanırız:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Veri Türü</th>
+                        <th>Kullanım Amacı</th>
+                        <th>Yasal Dayanak</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Oyun İsmi</strong></td>
+                        <td>Oyun içinde kimlik oluşturma</td>
+                        <td>Sözleşmenin yerine getirilmesi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Oda Bilgileri</strong></td>
+                        <td>Çok oyunculu oyun deneyimi</td>
+                        <td>Sözleşmenin yerine getirilmesi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Oyun Yanıtları</strong></td>
+                        <td>Oyun mekaniğinin çalışması</td>
+                        <td>Sözleşmenin yerine getirilmesi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cihaz Bilgileri</strong></td>
+                        <td>Teknik sorun giderme</td>
+                        <td>Meşru menfaat</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kullanım Verileri</strong></td>
+                        <td>Uygulama iyileştirme</td>
+                        <td>Meşru menfaat</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section id="third-parties">
+            <h2><i class="fas fa-handshake"></i> 4. Üçüncü Taraflar ve Veri Paylaşımı</h2>
+            
+            <h3>A) Firebase (Google):</h3>
+            <div class="info-box">
+                <p><i class="fas fa-cloud"></i> <strong>Hizmet:</strong> Bulut veritabanı, kimlik doğrulama</p>
+                <p><i class="fas fa-database"></i> <strong>Veri Türü:</strong> Oda bilgileri, oyuncu verileri, skorlar</p>
+                <p><i class="fas fa-globe"></i> <strong>Konum:</strong> AB (europe-west1, Belçika)</p>
+                <p><i class="fas fa-shield-alt"></i> <strong>Politika:</strong> <a href="https://firebase.google.com/support/privacy" target="_blank">Firebase Gizlilik Politikası</a></p>
+            </div>
+            
+            <h3>B) Veri Paylaşım Politikamız:</h3>
+            <div class="compliance-grid">
+                <div class="compliance-card">
+                    <h4><i class="fas fa-store-slash"></i> Satış Yok</h4>
+                    <p>Asla kişisel verilerinizi satmayız veya ticari amaçlarla paylaşmayız.</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-ad"></i> Reklam Yok</h4>
+                    <p>Reklam ağlarıyla veri paylaşmıyoruz veya hedef reklam kullanmıyoruz.</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-user-secret"></i> Anonim Veri</h4>
+                    <p>Veri analizi için anonimleştirilmiş veriler kullanırız.</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-gavel"></i> Yasal Zorunluluk</h4>
+                    <p>Yasal zorunluluklar dışında üçüncü taraflarla paylaşmıyoruz.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="data-storage">
+            <h2><i class="fas fa-save"></i> 5. Veri Depolama ve Silme</h2>
+            
+            <h3>A) Depolama Süreleri:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Veri Türü</th>
+                        <th>Saklama Süresi</th>
+                        <th>Silme Mekanizması</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Aktif Oda Verileri</strong></td>
+                        <td>2 saat</td>
+                        <td>Otomatik temizleme</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tamamlanmış Oyunlar</strong></td>
+                        <td>24 saat</td>
+                        <td>Otomatik temizleme</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kullanıcı İsmi</strong></td>
+                        <td>Oyun süresince</td>
+                        <td>Oda kapatıldığında silinir</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cihaz Logları</strong></td>
+                        <td>7 gün</td>
+                        <td>Otomatik döngüsel silme</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>B) Veri Silme Talepleri:</h3>
+            <p>Verilerinizin silinmesini isterseniz:</p>
+            <ol>
+                <li>Uygulamadan çıkış yapın (tüm oturum verileri silinir)</li>
+                <li><strong>techbashtech@gmail.com</strong> adresine e-posta gönderin</li>
+                <li>İlgili oda ID'sini belirtin</li>
+            </ol>
+            
+            <div class="info-box">
+                <p><i class="fas fa-info-circle"></i> <strong>Not:</strong> Anonim kullanım verileri (oyun istatistikleri gibi) kalıcı olarak silinmeyebilir, ancak kişisel olarak tanımlanamaz hale getirilir.</p>
+            </div>
+        </section>
+        
+        <section id="data-security">
+            <h2><i class="fas fa-shield-alt"></i> 6. Veri Güvenliği</h2>
+            
+            <h3>A) Güvenlik Önlemlerimiz:</h3>
+            <div class="compliance-grid">
+                <div class="compliance-card">
+                    <h4><i class="fas fa-fire"></i> Firebase Kuralları</h4>
+                    <p>Tüm veri erişimleri katı güvenlik kurallarıyla kontrol edilir.</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-lock"></i> HTTPS Şifreleme</h4>
+                    <p>Tüm veri transferleri TLS 1.3 ile şifrelenir.</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-mask"></i> Anonim Kimlik</h4>
+                    <p>Gerçek kimlik bilgisi toplanmaz, sadece takma ad kullanılır.</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-search"></i> Düzenli Denetim</h4>
+                    <p>Güvenlik kontrolleri ve denetimler düzenli yapılır.</p>
+                </div>
+            </div>
+            
+            <h3>B) Kullanıcı Sorumlulukları:</h3>
+            <ul>
+                <li><strong>Takma ad seçerken</strong> kişisel bilgi (gerçek ad, doğum tarihi vb.) vermeyin</li>
+                <li><strong>Oda şifrelerini</strong> sadece güvendiğiniz kişilerle paylaşın</li>
+                <li><strong>Uygulamayı güncel</strong> tutun (güvenlik güncellemeleri için)</li>
+                <li><strong>Şüpheli durumlarda</strong> hemen bize bildirin</li>
+            </ul>
+        </section>
+        
+        <section id="international">
+            <h2><i class="fas fa-globe-europe"></i> 7. Uluslararası Veri Transferi</h2>
+            <p>MatchMinds sunucuları <strong>Google Cloud Platform</strong> üzerinde çalışmaktadır:</p>
+            
+            <div class="info-box">
+                <p><i class="fas fa-map-marker-alt"></i> <strong>Birincil Bölge:</strong> europe-west1 (Belçika)</p>
+                <p><i class="fas fa-map-marker-alt"></i> <strong>Yedek Bölge:</strong> europe-west3 (Almanya)</p>
+                <p><i class="fas fa-file-contract"></i> <strong>GDPR Uyumu:</strong> Tam uyumlu</p>
+                <p><i class="fas fa-database"></i> <strong>Veri Lokalizasyonu:</strong> AB içinde kalır</p>
+            </div>
+            
+            <p>Google Cloud Platform, <strong>GDPR</strong> ve <strong>Privacy Shield</strong> çerçevesinde veri koruma standartlarına uymaktadır.</p>
+        </section>
+        
+        <section id="children">
+            <h2><i class="fas fa-child"></i> 8. Çocuk Gizliliği</h2>
+            
+            <h3>COPPA (ABD) ve GDPR (AB) Uyumu:</h3>
+            <div class="compliance-grid">
+                <div class="compliance-card">
+                    <h4><i class="fas fa-birthday-cake"></i> 13 Yaş Sınırı</h4>
+                    <p>Uygulama 13+ kullanıcılar içindir. Alt sınır kontrolü vardır.</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-user-check"></i> Ebeveyn Onayı</h4>
+                    <p>13-16 yaş için ebeveyn onayı gereklidir (ülkeye göre).</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-users"></i> Ebeveyn Hakları</h4>
+                    <p>Ebeveynler veri silme ve erişim hakkına sahiptir.</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-ad"></i> İzleme Yok</h4>
+                    <p>Çocuklar için kişiselleştirilmiş reklam veya izleme yok.</p>
+                </div>
+            </div>
+            
+            <div class="warning-box">
+                <p><i class="fas fa-exclamation-triangle"></i> <strong>Ebeveynler:</strong> Çocuğunuzun (13 yaş altı) uygulamayı kullandığını öğrenirseniz, lütfen <strong>techbashtech@gmail.com</strong> adresinden iletişime geçin. Çocuğunuzun verilerini derhal sileceğiz.</p>
+            </div>
+        </section>
+        
+        <section id="permissions">
+            <h2><i class="fas fa-key"></i> 9. Uygulama İzinleri</h2>
+            <p>MatchMinds <strong>minimum izin prensibine</strong> dayanır:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>İzin</th>
+                        <th>Gerekçe</th>
+                        <th>Zorunluluk</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>İnternet</strong></td>
+                        <td>Çok oyunculu oyun için</td>
+                        <td><span class="badge badge-green">Zorunlu</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ağ Durumu</strong></td>
+                        <td>Bağlantı kontrolü için</td>
+                        <td><span class="badge badge-green">Zorunlu</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Diğer Tüm İzinler</strong></td>
+                        <td>-</td>
+                        <td><span class="badge badge-red">GEREKMİYOR</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="highlight-box">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Not:</strong> Kamera, mikrofon, konum, kişiler, dosya erişimi, SMS, telefon vb. izinler <strong>KESİNLİKLE İSTEMİYORUZ VE KULLANMIYORUZ</strong>.</p>
+            </div>
+        </section>
+        
+        <section id="policy-changes">
+            <h2><i class="fas fa-sync-alt"></i> 10. Politika Değişiklikleri</h2>
+            
+            <div class="compliance-grid">
+                <div class="compliance-card">
+                    <h4><i class="fas fa-bullhorn"></i> Bildirim</h4>
+                    <p>Önemli değişiklikler uygulama içinde duyurulur ve web sitesinde yayınlanır.</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-check-circle"></i> Onay</h4>
+                    <p>Devam eden kullanım, değişiklikleri kabul ettiğiniz anlamına gelir.</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-history"></i> Geçmiş</h4>
+                    <p>Önceki versiyonlar GitHub'da saklanır ve erişilebilir durumdadır.</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-calendar-day"></i> Etkin Tarih</h4>
+                    <p>Her güncellemenin yürürlük tarihi belirtilir.</p>
+                </div>
+            </div>
+            
+            <h3>Son Değişiklikler:</h3>
+            <ul>
+                <li><strong>v1.0.0:</strong> İlk yayın (12.12.2025)</li>
+                <li>[Gelecek değişiklikler buraya eklenecek]</li>
+            </ul>
+        </section>
+        
+        <section id="legal-rights">
+            <h2><i class="fas fa-gavel"></i> 11. Yasal Haklarınız (GDPR/KVKK)</h2>
+            
+            <h3>A) Haklarınız:</h3>
+            <div class="compliance-grid">
+                <div class="compliance-card">
+                    <h4><i class="fas fa-info-circle"></i> Bilgi Edinme</h4>
+                    <p>Hangi verilerinizi işlediğimizi öğrenme hakkı</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-database"></i> Erişim</h4>
+                    <p>Verilerinize erişim talep etme hakkı</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-edit"></i> Düzeltme</h4>
+                    <p>Yanlış verileri düzeltme hakkı</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-trash-alt"></i> Silme</h4>
+                    <p>Verilerinizin silinmesini talep etme hakkı ("Unutulma Hakkı")</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-pause-circle"></i> Sınırlama</h4>
+                    <p>Veri işlemeyi geçici durdurma hakkı</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-file-export"></i> Taşınabilirlik</h4>
+                    <p>Verilerinizi alma ve aktarma hakkı</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-times-circle"></i> İtiraz</h4>
+                    <p>Veri işlemeye itiraz etme hakkı</p>
+                </div>
+            </div>
+            
+            <h3>B) Talepleriniz İçin:</h3>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <h4><i class="fas fa-envelope"></i> E-posta</h4>
+                    <p>techbashtech@gmail.com</p>
+                </div>
+                <div class="contact-card">
+                    <h4><i class="fas fa-clock"></i> Yanıt Süresi</h4>
+                    <p>En geç 30 gün</p>
+                </div>
+                <div class="contact-card">
+                    <h4><i class="fas fa-money-bill-wave"></i> Ücret</h4>
+                    <p>Ücretsiz (makul talepler için)</p>
+                </div>
+                <div class="contact-card">
+                    <h4><i class="fas fa-id-card"></i> Kimlik Doğrulama</h4>
+                    <p>Güvenlik nedeniyle gerekli olabilir</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="compliance">
+            <h2><i class="fas fa-balance-scale"></i> 12. Yasal Uyum</h2>
+            
+            <h3>A) Uyumlu Olduğumuz Düzenlemeler:</h3>
+            <div class="compliance-grid">
+                <div class="compliance-card">
+                    <h4><i class="fab fa-european-union"></i> GDPR</h4>
+                    <p>Genel Veri Koruma Tüzüğü - Avrupa Birliği</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-flag"></i> KVKK</h4>
+                    <p>Kişisel Verileri Koruma Kanunu - Türkiye</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-child"></i> COPPA</h4>
+                    <p>Çocukların Çevrimiçi Gizliliğini Koruma Yasası - ABD</p>
+                </div>
+                <div class="compliance-card">
+                    <h4><i class="fas fa-sun"></i> CalOPPA</h4>
+                    <p>California Online Privacy Protection Act - Kaliforniya, ABD</p>
+                </div>
+            </div>
+            
+            <h3>B) Veri Sorumlusu:</h3>
+            <div class="info-box">
+                <p><i class="fas fa-user-tie"></i> <strong>Adı Soyadı:</strong> Kemal Tekbaş</p>
+                <p><i class="fas fa-envelope"></i> <strong>İletişim:</strong> techbashtech@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> <strong>Konum:</strong> Türkiye</p>
+            </div>
+        </section>
+        
+        <section id="contact">
+            <h2><i class="fas fa-headset"></i> 13. İletişim ve Şikayetler</h2>
+            
+            <h3>A) İletişim Bilgileri:</h3>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <h4><i class="fas fa-user"></i> Geliştirici</h4>
+                    <p>Kemal Tekbaş</p>
+                </div>
+                <div class="contact-card">
+                    <h4><i class="fas fa-envelope"></i> E-posta</h4>
+                    <p>techbashtech@gmail.com</p>
+                </div>
+                <div class="contact-card">
+                    <h4><i class="fab fa-github"></i> GitHub Issues</h4>
+                    <p><a href="https://github.com/kemaltekbas/matchminds/issues" target="_blank">MatchMinds Issues</a></p>
+                </div>
+                <div class="contact-card">
+                    <h4><i class="fas fa-clock"></i> Yanıt Süresi</h4>
+                    <p>7 iş günü içinde</p>
+                </div>
+            </div>
+            
+            <h3>B) Şikayet Yolları:</h3>
+            <ol>
+                <li><strong>Önce bize ulaşın:</strong> techbashtech@gmail.com</li>
+                <li><strong>Veri Koruma Kurumu:</strong> <a href="https://www.kvkk.gov.tr/" target="_blank">KVKK Şikayet Formu</a></li>
+                <li><strong>AB Yetkili Kurumu:</strong> <a href="https://edpb.europa.eu/" target="_blank">GDPR Şikayet</a></li>
+            </ol>
+        </section>
+        
+        <section id="acceptance">
+            <h2><i class="fas fa-file-signature"></i> 14. Onay ve Kabul</h2>
+            
+            <div class="acceptance">
+                <h3><i class="fas fa-check-circle"></i> Kabul Beyanı</h3>
+                <p>MatchMinds uygulamasını kullanarak:</p>
+                <ol>
+                    <li>Bu Gizlilik Politikasını okuduğunuzu,</li>
+                    <li>Anladığınızı,</li>
+                    <li>Kabul ettiğinizi onaylarsınız.</li>
+                </ol>
+                
+                <p><strong>"Kabul Ediyorum"</strong> butonuna tıklamanız veya uygulamayı kullanmaya devam etmeniz, bu politikayı kabul ettiğiniz anlamına gelir.</p>
+                
+                <button class="button" onclick="acceptPolicy()">
+                    <i class="fas fa-check"></i> Kabul Ediyorum
+                </button>
+            </div>
+        </section>
+        
+        <footer>
+            <p><i class="fas fa-code"></i> MatchMinds - Açık Kaynak Parti Oyunu</p>
+            <p><i class="fas fa-balance-scale"></i> Bu belge <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">Creative Commons Attribution 4.0 International License</a> altında paylaşılmıştır.</p>
+            <p><i class="far fa-copyright"></i> 2025 Kemal Tekbaş. Tüm hakları saklıdır.</p>
+        </footer>
+    </div>
+    
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+    
+    <script>
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        
+        backToTop.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Smooth scrolling for table of contents links
+        document.querySelectorAll('.toc a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Policy acceptance
+        function acceptPolicy() {
+            alert('Gizlilik Politikasını kabul ettiğiniz için teşekkür ederiz!');
+            // Burada kabul durumunu localStorage'a kaydedebilirsiniz
+            localStorage.setItem('privacyPolicyAccepted', 'true');
+        }
+        
+        // Check if policy was already accepted
+        if (localStorage.getItem('privacyPolicyAccepted') === 'true') {
+            console.log('Gizlilik politikası daha önce kabul edilmiş.');
+        }
+        
+        // Print friendly
+        window.addEventListener('beforeprint', () => {
+            document.body.classList.add('printing');
+        });
+        
+        window.addEventListener('afterprint', () => {
+            document.body.classList.remove('printing');
+        });
+    </script>
+</body>
+</html>
